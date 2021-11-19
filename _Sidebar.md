@@ -9,4 +9,8 @@
 
 #### Documentation
 
-* [API](https://github.com/epam/ketcher/wiki/API)
+* [API](https://github.com/epam/ketcher/wiki/API) 
+
+#### Peptide Editor Requirements
+
+* [Monomer Library - Peptide Monomers](https://github.com/epam/ketcher/wiki/%5BMonomer-library%5D-As-Ketcher-user-I-want-to-work-with-monomers-of-Peptide-type-in-monomer-library)
