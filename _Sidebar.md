@@ -16,3 +16,4 @@
 * [Peptide Editor - Glossary](https://github.com/epam/ketcher/wiki/Peptide-Glossary)
 * [Monomer Library - Peptide Monomers](https://github.com/epam/ketcher/wiki/%5BMonomer-library%5D-As-Ketcher-user-I-want-to-work-with-monomers-of-Peptide-type-in-monomer-library)
 * [Monomer Peptide - Selecting from library & adding to the canvas](https://github.com/epam/ketcher/wiki/%5BCreate-Peptide-Structure%5D-As-a-Ketcher-peptide-editor-user-I-want-to-select-Peptide-monomer-from-monomer-library)
+* [Monomer Peptide - Adding Peptide Bond](https://github.com/epam/ketcher/wiki/%5BCreate-Peptide-Structure%5D-As-a-Ketcher-user,-I-want-to-add-peptide-bond-linking-the-monomers-presented-on-canvas)
