@@ -13,8 +13,8 @@
 
 #### Peptide Editor Requirements
 
-* [Peptide Editor - Glossary](https://github.com/epam/ketcher/wiki/Peptide-Glossary)
-* [Peptide Editor - Business Rules](https://github.com/epam/ketcher/wiki/Peptide-Editor---Business-Rules)
+* [Polymer Editor - Glossary](https://github.com/epam/ketcher/wiki/Peptide-Glossary)
+* [Polymer Editor - Business Rules](https://github.com/epam/ketcher/wiki/Peptide-Editor---Business-Rules)
 * [Monomer Library - Peptide Monomers](https://github.com/epam/ketcher/wiki/%5BMonomer-library%5D-As-Ketcher-user-I-want-to-work-with-monomers-of-Peptide-type-in-monomer-library)
 * [Monomer Peptide - Adding to the canvas](https://github.com/epam/ketcher/wiki/%5BCreate-Peptide-Structure%5D-As-a-Ketcher-peptide-editor-user-I-want-to-select-Peptide-monomer-from-monomer-library)
 * [Monomer Peptide - Adding Peptide Bond](https://github.com/epam/ketcher/wiki/%5BCreate-Peptide-Structure%5D-As-a-Ketcher-user,-I-want-to-add-peptide-bond-linking-the-monomers-presented-on-canvas)
