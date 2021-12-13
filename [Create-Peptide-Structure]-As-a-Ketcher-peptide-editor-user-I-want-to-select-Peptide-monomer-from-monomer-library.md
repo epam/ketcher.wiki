@@ -1,13 +1,13 @@
 | **As** | **I want** | **so that** |
 | --- | --- | --- |
-| Ketcher peptide editor user  | to select Peptide monomer from the monomer library | I can use it as an element for building the peptide structure |
+| Ketcher polymer editor user  | to select Peptide monomer from the monomer library | I can use it as an element for building the peptide structure |
 
 
 **1. Context**
 
 This user story represents the first step of the process of peptide creation in the Ketcher polymer editor.
 
-Glossary: [Peptide Glossary](https://github.com/epam/ketcher/wiki/Polymer-Glossary)
+Glossary: [Polymer Glossary](https://github.com/epam/ketcher/wiki/Polymer-Glossary)
 
 **3. Assumptions**
 
