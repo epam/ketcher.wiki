@@ -20,6 +20,7 @@
 * [Monomer Library - Chem Monomers](https://github.com/epam/ketcher/wiki/%5BMonomer-library%5D-As-Ketcher-user-I-want-to-work-with-monomers-of-Chem-type) <br> <br>
 * [Monomer Peptide - Adding to the canvas](https://github.com/epam/ketcher/wiki/%5BCreate-Peptide-Structure%5D-As-a-Ketcher-peptide-editor-user-I-want-to-select-Peptide-monomer-from-monomer-library)
 * [Monomer Peptide - Adding Peptide Bond](https://github.com/epam/ketcher/wiki/%5BCreate-Peptide-Structure%5D-As-a-Ketcher-user,-I-want-to-add-peptide-bond-linking-the-monomers-presented-on-canvas) <br> <br>
+* [RNA Structure - Adding to the canvas](https://github.com/epam/ketcher/wiki/%5BRNA-Structure%5D-As-Ketcher-user-I-want-to-select-RNA-monomers-from-the-monomer-library) <br> <br>
 * [Chem Structure - Adding to the canvas](https://github.com/epam/ketcher/wiki/%5BChem-Structure%5D-As-Ketcher-Polymer-Editor-user-I-want-to-select-CHEM-monomers-from-the-library)
 * [Chem Structure - Adding bonds](https://github.com/epam/ketcher/wiki/%5BCreate-Chem-Structure%5D-As-Ketcher-Polymer-Editor-User-I-want-to-create-bonds-between-Chem-monomers-on-the-canvas)
 
