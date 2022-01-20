@@ -2,7 +2,7 @@
 
 | As                          | I want                                                   | so that                                                      |
 | :-------------------------- | :------------------------------------------------------- | :----------------------------------------------------------- |
-| Ketcher polymer editor user | to work with the monomer of CHEM type in monomer library | I can view, explore, and select proper monomers to represent small organic molecules that are not or Peptide and RNA type on the canvas |
+| Ketcher polymer editor user | to work with the monomer of CHEM type in monomer library | I can view, explore, and select proper monomers to represent small organic molecules that are not Peptide and RNA type on the canvas |
 
 #### 1. Context
 
