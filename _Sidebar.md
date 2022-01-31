@@ -23,5 +23,6 @@
 * [RNA Structure - Adding to the canvas](https://github.com/epam/ketcher/wiki/%5BRNA-Structure%5D-As-Ketcher-user-I-want-to-select-RNA-monomers-from-the-monomer-library) <br> 
 * [RNA Structure - Adding bonds between RNA monomers](https://github.com/epam/ketcher/wiki/%5BCreate-RNA-Structure%5D-As-Ketcher-User-I-want-to-create-bonds-linking-RNA-monomers-on-the-canvas)<br> <br>
 * [Chem Structure - Adding to the canvas](https://github.com/epam/ketcher/wiki/%5BChem-Structure%5D-As-Ketcher-Polymer-Editor-user-I-want-to-select-CHEM-monomers-from-the-library)
-* [Chem Structure - Adding bonds between CHEM monomers](https://github.com/epam/ketcher/wiki/%5BCreate-Chem-Structure%5D-As-Ketcher-Polymer-Editor-User-I-want-to-create-bonds-between-Chem-monomers-on-the-canvas)
+* [Chem Structure - Adding bonds between CHEM monomers](https://github.com/epam/ketcher/wiki/%5BCreate-Chem-Structure%5D-As-Ketcher-Polymer-Editor-User-I-want-to-create-bonds-between-Chem-monomers-on-the-canvas) <br> <br>
+* [Complex Polymers - Adding bonds between monomers of different types](https://github.com/epam/ketcher/wiki/%5BPolymer-Structure-Creation%5D-As-Ketcher-User-I-want-to-add-bonds-between-monomers-of-different-types-on-the-canvas)
 
