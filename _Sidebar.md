@@ -16,7 +16,8 @@
 * [Polymer Editor - Glossary](https://github.com/epam/ketcher/wiki/Polymer-Glossary)
 * [Polymer Editor - Business Rules](https://github.com/epam/ketcher/wiki/Polymer-Editor---Business-Rules) 
 * [Polymer Editor - HELM Mapping Rules](https://github.com/epam/ketcher/wiki/Polymer-Editor-HELM-Mappings-Rules) 
-* [Polymer Editor - HELM RNA monomers numeration](https://github.com/epam/ketcher/wiki/Polymer-Editor---HELM-RNA-monomers-numeration)<br> <br>
+* [Polymer Editor - HELM RNA monomers numeration](https://github.com/epam/ketcher/wiki/Polymer-Editor---HELM-RNA-monomers-numeration)<br> 
+* [Polymer Editor - Monomer Representation](https://github.com/epam/ketcher/wiki/Monomer-representation-on-canvas-rules)<br> <br>
 * [Polymer Editor Save file](https://github.com/epam/ketcher/wiki/Polymer-Editor---Save-file)
 * [Polymer Editor Open file](https://github.com/epam/ketcher/wiki/Polymer-Editor---Open-file)<br> <br>
 * [Monomer Library - Peptide Monomers](https://github.com/epam/ketcher/wiki/%5BMonomer-library%5D-As-Ketcher-user-I-want-to-work-with-monomers-of-Peptide-type-in-monomer-library)
