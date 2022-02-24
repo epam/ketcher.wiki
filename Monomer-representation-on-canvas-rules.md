@@ -1,12 +1,12 @@
 ### Shapes for monomer representation on canvas
 
-For representation monomers on the canvas we use notation according to J.Milton *J. Chem. Inf. Model.* 2017, 57, 6, 1233–1239`  https://pubs.acs.org/doi/10.1021/acs.jcim.6b00442
+For representation monomers on the canvas, we use notation according to J.Milton *J. Chem. Inf. Model.* 2017, 57, 6, 1233–1239`  https://pubs.acs.org/doi/10.1021/acs.jcim.6b00442
 
-Individual monomers is presented as simple geometry shapes. 
+Individual monomers are presented as simple geometry shapes. 
 
-In the center of the shape symbol code is presented which is individual for each monomer within polymer type.
+In the center of the shape, a symbol code is presented which is individual for each monomer within polymer type.
 
-Monomers presented on the canvas are color filled according to their natural analog color coding.
+Monomers presented on the canvas are color-filled according to their natural analog color coding.
 
 
 
@@ -25,12 +25,12 @@ Bonds are the chemical links between individual monomers.
 
 Covalent bonds can be created between monomer connection points R1, R2 ...
 
-Each connection point code have individual color code. 
+Each connection point code has an individual color code. 
 
-Disulfide bond has different from covalent bonds color coding. 
+Hydrogen bond has different from covalent bonds color coding. 
 
 | №    | Name           | Representation                                               | Description                                                  |
 | ---- | -------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 1    | Covalent Bond  | ![HELM_BOND_covalent](https://github.com/epam/ketcher/blob/master/documentation/wiki/HELM_BOND_covalent.png)  | Presented as a solid line with color coding corresponding to number of R connection point. So that Half of the bond connected to R1 connection point have individual color, and another half of the bond connected to the R2 connection point have another. If bond connects connects connection points with a similar code, R3 with R3, then it is presented in unified color corresponding to this connection point. |
-| 2    | Disulfide bond | ![HELM_BOND_disulfide](https://github.com/epam/ketcher/blob/master/documentation/wiki/HELM_BOND_disulfide.png) | Presented as dashed line                                     |
+| 1    | Covalent Bond  | ![HELM_BOND_covalent](https://github.com/epam/ketcher/blob/master/documentation/wiki/HELM_BOND_covalent.png)  | Presented as a solid line with color-coding corresponding to number of R connection point. So that Half of the bond connected to the R1 connection point have individual color, and another half of the bond connected to the R2 connection point have another. If a bond connects connection points with a similar code, R3 with R3, then it is presented in a unified color corresponding to this connection point. |
+| 2    | Hydrogen bond | ![HELM_BOND_disulfide](https://github.com/epam/ketcher/blob/master/documentation/wiki/HELM_BOND_disulfide.png) | Presented as dashed or dotted line                                     |
 
