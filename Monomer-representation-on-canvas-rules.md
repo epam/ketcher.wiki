@@ -32,5 +32,5 @@ Hydrogen bond has different from covalent bonds color coding.
 | №    | Name           | Representation                                               | Description                                                  |
 | ---- | -------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 1    | Covalent Bond  | ![HELM_BOND_covalent](https://github.com/epam/ketcher/blob/master/documentation/wiki/HELM_BOND_covalent.png)  | Presented as a solid line with color-coding corresponding to number of R connection point. So that Half of the bond connected to the R1 connection point have individual color, and another half of the bond connected to the R2 connection point have another. If a bond connects connection points with a similar code, R3 with R3, then it is presented in a unified color corresponding to this connection point. |
-| 2    | Hydrogen bond | ![HELM_BOND_disulfide](https://github.com/epam/ketcher/blob/master/documentation/wiki/HELM_BOND_disulfide.png) | Presented as dashed or dotted line                                     |
+| 2    | Hydrogen bond | ![HELM_BOND_disulfide](https://github.com/epam/ketcher/blob/master/documentation/wiki/HELM_BOND_hydrogen.png) | Presented as dashed or dotted line                                     |
 
