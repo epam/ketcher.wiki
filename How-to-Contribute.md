@@ -1,1 +1,1 @@
-Please refer https://github.com/epam/ketcher/blob/master/DEVNOTES.md for details.
+Please refer [Contributing Guide ](https://github.com/epam/ketcher/blob/master/DEVNOTES.md) for details.
