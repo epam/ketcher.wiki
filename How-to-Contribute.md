@@ -1,1 +1,1 @@
-TBD
+Please refer https://github.com/epam/ketcher/blob/master/DEVNOTES.md for details.
