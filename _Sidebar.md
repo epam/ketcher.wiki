@@ -10,6 +10,7 @@
 #### Documentation
 
 * [API](https://github.com/epam/ketcher/wiki/API) 
+* [Ketcher v2.12.0-rc.2](https://github.com/epam/ketcher/blob/v2.12.0-rc.2/documentation/help.md#ketcher-overview)
 
 #### Polymer Editor Requirements
 
