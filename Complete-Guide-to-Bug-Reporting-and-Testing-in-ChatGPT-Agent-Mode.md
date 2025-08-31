@@ -11,7 +11,7 @@ This guide provides best practices for:
 * Formulating effective requests for Agent Mode.
 * Avoiding common pitfalls.
 
-<img width="1400" height="785" alt="Image" src="https://github.com/user-attachments/assets/1eedad3b-4dfe-4954-bb26-81d3e8f8a497" />
+<img width="1400" height="785" alt="483631717-1eedad3b-4dfe-4954-bb26-81d3e8f8a497" src="https://github.com/user-attachments/assets/66ce72ad-368e-4216-ac9a-8afb200f8117" />
 
 ---
 
