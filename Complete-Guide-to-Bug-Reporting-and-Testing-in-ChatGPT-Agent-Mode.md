@@ -119,7 +119,7 @@ A well-written bug report is critical for reproducibility, especially when execu
 
 ---
 
-## 3. Test Environment Limitations
+## 3. Agent Mode Test Environment Limitations
 
 There are technical restrictions in Agent Mode that testers must be aware of:
 
