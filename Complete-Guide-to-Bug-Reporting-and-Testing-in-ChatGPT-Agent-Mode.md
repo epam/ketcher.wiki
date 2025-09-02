@@ -104,14 +104,11 @@ A well-written bug report is critical for reproducibility, especially when execu
 11. Hover over the monomer.
 
 **Actual Result:**
-- Format dropdown closes unexpectedly when selecting **IDT**.
-- Monomer cannot be added in IDT format.
 - Tooltip does not display the IDT alias.
 
 ![Image](https://github.com/user-attachments/assets/f69d099b-d58c-4363-9dfd-4a65f5ca2ef3)
 
 **Expected Result:**
-- Dropdown remains open and allows selecting **IDT**.
 - Tooltip should display alias `/5ThyMe-dC/`.
 
 ![Image](https://github.com/user-attachments/assets/df891244-c25e-4616-8aad-da6a655841d2)
