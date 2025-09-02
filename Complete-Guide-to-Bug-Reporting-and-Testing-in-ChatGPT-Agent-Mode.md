@@ -44,6 +44,7 @@ A well-written bug report is critical for reproducibility, especially when execu
 
    * Simple, atomic steps (one action = one step).
    * Include every switch, mode change, or format selection explicitly.
+   * Add screenshots with highlighted controls to interact with if needed
 
 5. **Actual Result**
 
@@ -52,12 +53,6 @@ A well-written bug report is critical for reproducibility, especially when execu
 6. **Expected Result**
 
    * What should happen in the correct scenario.
-
-7. **Attachments**
-
-   * Screenshot of layout selection.
-   * Screenshot of file format selection.
-   * Optional video or logs.
 
 ---
 
