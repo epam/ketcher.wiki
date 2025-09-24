@@ -1,8 +1,8 @@
 # 📝 Complete Guide to Bug Reporting and Testing in ChatGPT Agent Mode
 
 ## Table of Content
-[1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports)
-[2. Bug Report Example (Based on GitHub Issue #5225)](#2-bug-report-example-based-on-github-issue-5225)
+- [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports)
+- [2. Bug Report Example (Based on GitHub Issue #5225)](#2-bug-report-example-based-on-github-issue-5225)
 
 ## Introduction
 
