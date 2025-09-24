@@ -22,7 +22,6 @@ A well-written bug report is critical for reproducibility, especially when execu
 ### 🔹 Essential Sections
 
 1. **Title**
-
    * Short and descriptive.
    * Focus on *what is wrong*, not how to reproduce it.
    * Example: *“IDT alias missing in tooltip after pasting IDT string via Paste from Clipboard”*.
@@ -136,7 +135,15 @@ When testing multiple bugs in sequence, ChatGPT may run into issues:
 
 ## 5. Writing Effective Agent Mode Requests
 
-### Example Request
+### Example of Request to Reproduce Only One Bug
+```
+Check the bug: https://github.com/epam/ketcher/issues/7746
+Use the environment: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html 
+Browser: Google Chrome.  
+Before the test, open a new browser tab with Ketcher.
+```
+
+### Examples of Requests to Reproduce Several Bugs
 
 ```
 Check that the bugs: 
@@ -145,6 +152,14 @@ https://github.com/epam/ketcher/issues/7574
 https://github.com/epam/ketcher/issues/5225 
 on the environment https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html 
 on Google Chrome browser. 
+Before each test, open a new browser tab with Ketcher.
+```
+```
+Check that the bugs:
+https://github.com/epam/ketcher/issues/5367
+https://github.com/epam/ketcher/issues/5519
+https://github.com/epam/ketcher/issues/4739
+on the environment https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html on Google Chrome browser. 
 Before each test, open a new browser tab with Ketcher.
 ```
 
@@ -164,7 +179,6 @@ Before each test, open a new browser tab with Ketcher.
 
 5. **Limit bug count per request**
    → Maximum 2–3 bugs for stability.
-
 ---
 
 ## Conclusion
@@ -178,18 +192,4 @@ When used correctly, ChatGPT Agent Mode is a valuable assistant for QA testing. 
 
 By following this guide, testers can ensure accurate, repeatable results and avoid the common pitfalls of automated testing with AI.
 
----
-Example
-Check that the bugs:
-https://github.com/epam/ketcher/issues/7697
-https://github.com/epam/ketcher/issues/7574
-https://github.com/epam/ketcher/issues/7514
-on the environment https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html on Google Chrome browser. Before each test, open a new browser tab with Ketcher.
 
-
-
-Check that the bugs:
-https://github.com/epam/ketcher/issues/5367
-https://github.com/epam/ketcher/issues/5519
-https://github.com/epam/ketcher/issues/4739
-on the environment https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html on Google Chrome browser. Before each test, open a new browser tab with Ketcher.
