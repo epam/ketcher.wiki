@@ -1,7 +1,8 @@
 # 📝 Complete Guide to Bug Reporting and Testing in ChatGPT Agent Mode
 
 ## Table of Content
-- [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports)
+- [Introduction](Introduction)
+- [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports-for-reproduction-by-chatgpt-agent)
 - [2. Bug Report Example (Based on GitHub Issue #5225)](#2-bug-report-example-based-on-github-issue-5225)
 
 ## Introduction
@@ -15,29 +16,29 @@ This guide provides best practices for:
 * Formulating effective requests for Agent Mode.
 * Avoiding common pitfalls.
 
-<img width="1400" height="785" alt="483631717-1eedad3b-4dfe-4954-bb26-81d3e8f8a497" src="https://github.com/user-attachments/assets/66ce72ad-368e-4216-ac9a-8afb200f8117" />
-
 ---
 
-## 1. How to Write Effective Bug Reports
+## 1. How to Write Effective Bug Reports for reproduction by ChatGPT agent
 
 A well-written bug report is critical for reproducibility, especially when executed by an automated agent.
 
-### 🔹 Essential Sections
+💡 **Tip:** Iterate with ChatGPT in usual chat mode to refine bug descriptions into agent-friendly wording.
+
+### 🔹 Essential Sections 
 
 1. **Title**
    * Short and descriptive.
    * Focus on *what is wrong*, not how to reproduce it.
-   * Example: *“IDT alias missing in tooltip after pasting IDT string via Paste from Clipboard”*.
+   * Example: *“Line between Paste option and Create RNA antisense strand option is missing in the context menu”*.
 
-2. **Environment**
+2. **Environment (not required as URL defined in prompt)**
 
    * URL of the test environment.
    * Browser and version.
    * OS.
    * App version (if available).
 
-3. **Preconditions**
+3. **Preconditions (not required as URL and information about browser new tab defined in prompt)**
 
    * Always start with a **new browser tab**.
    * Specify which **layout (Sequence or Flex)** is required → attach a screenshot.
@@ -47,7 +48,12 @@ A well-written bug report is critical for reproducibility, especially when execu
 
    * Simple, atomic steps (one action = one step).
    * Include every switch, mode change, or format selection explicitly.
-   * Add screenshots with highlighted controls to interact with if needed
+   * Add focused screenshots of relevant UI elements with highlighted controls to interact with (not entire screens).
+   * Highlight tool and button locations explicitly (toolbar, popup, hotkey, top/left panel). Where possible, specify relative placement, e.g., “top toolbar, first button from the left,” or “left panel, second button right after X”. 
+   * Use Open → Paste from Clipboard → Select format → Add to Canvas instead of Ctrl+V for pasting structures.
+   * Simplify chemical structures as much as possible — use the minimal chemical structure that still reproduces the defect.
+   * When selecting bonds and atoms, use zooming beforehand to make the selection more accurate. Clearly describe which exact atoms and bonds should be selected.
+   * Prefer right-click menus to left panel tools where possible (e.g.: S-Group, Delete).
 
 5. **Actual Result**
 
@@ -56,6 +62,7 @@ A well-written bug report is critical for reproducibility, especially when execu
 6. **Expected Result**
 
    * What should happen in the correct scenario.
+   * Clarify the expected result and ensure that each bug covers only one clearly defined issue.
 
 ---
 
