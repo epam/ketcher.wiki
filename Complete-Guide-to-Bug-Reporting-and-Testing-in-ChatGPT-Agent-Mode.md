@@ -324,6 +324,10 @@ Agent’s problems: [list steps & exact issues (e.g., Rectangle Selection, Bond 
 
 Execution time: [total time]
 
+Reproduction Result: [GPT Ready / GPT not Ready]
+
+Agent's Result: [what agent concluded]
+
 Details of reproduction: [short description whether bug was reproduced]
 
 What can be improved in the bug: [hypotheses for next run]
