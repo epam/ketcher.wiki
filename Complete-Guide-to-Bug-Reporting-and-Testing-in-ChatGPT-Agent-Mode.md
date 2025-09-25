@@ -1,9 +1,9 @@
 # 📝 Complete Guide to Bug Reporting and Testing in ChatGPT Agent Mode
 
 ## Table of Content
-- [Introduction](Introduction)
+- [Introduction](#introduction)
 - [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports-for-reproduction-by-chatgpt-agent)
-- [2. Bug Report Example (Based on GitHub Issue #5225)](#2-bug-report-example-based-on-github-issue-5225)
+- [2. Bug Report Examples](#2-bug-report-examples)
 
 ## Introduction
 
@@ -22,7 +22,9 @@ This guide provides best practices for:
 
 A well-written bug report is critical for reproducibility, especially when executed by an automated agent.
 
-💡 **Tip:** Iterate with ChatGPT in usual chat mode to refine bug descriptions into agent-friendly wording.
+💡 **Tip:** Make sure that bug covers only one clearly defined issue.
+
+💡 **Tip:** Iterate with ChatGPT in usual chat mode to refine bug descriptions into agent-friendly wording in case of questions.
 
 ### 🔹 Essential Sections 
 
@@ -48,7 +50,8 @@ A well-written bug report is critical for reproducibility, especially when execu
 
    * Simple, atomic steps (one action = one step).
    * Include every switch, mode change, or format selection explicitly.
-   * Add focused screenshots of relevant UI elements with highlighted controls to interact with (not entire screens).
+   * For each step, include focused screenshots of relevant UI elements with highlighted controls (not entire screens).
+   * Use green highlights — they are easier for the agent to detect and less likely to be confused with error states
    * Highlight tool and button locations explicitly (toolbar, popup, hotkey, top/left panel). Where possible, specify relative placement, e.g., “top toolbar, first button from the left,” or “left panel, second button right after X”. 
    * Use Open → Paste from Clipboard → Select format → Add to Canvas instead of Ctrl+V for pasting structures.
    * Simplify chemical structures as much as possible — use the minimal chemical structure that still reproduces the defect.
@@ -56,18 +59,21 @@ A well-written bug report is critical for reproducibility, especially when execu
    * Prefer right-click menus to left panel tools where possible (e.g.: S-Group, Delete).
 
 5. **Actual Result**
-
    * What happens in reality.
+   * If applicable, prefer red highlights, since red naturally indicates errors or incorrect behavior.
 
 6. **Expected Result**
 
    * What should happen in the correct scenario.
+   * If applicable, use green highlights, as green clearly communicates the correct outcome and contrasts with the red “actual” state.
    * Clarify the expected result and ensure that each bug covers only one clearly defined issue.
 
 ---
 
-## 2. Bug Report Example (Based on GitHub Issue #5225)
+## 2. Bug Report Examples 
 
+<details>
+<summary><strong>Bug Report Example based on GutHub issue #5225 (outdated — kept for reference) — click to expand</strong></summary>
 
 **Title:** IDT alias missing in tooltip after pasting IDT string via "Paste from Clipboard"
 
@@ -118,6 +124,120 @@ A well-written bug report is critical for reproducibility, especially when execu
 
 ![Image](https://github.com/user-attachments/assets/df891244-c25e-4616-8aad-da6a655841d2)
 
+</details>
+
+<details>
+<summary><strong>Bug Report for Molecules mode, example based on #7746 — click to expand</strong></summary>
+
+**Title:** System replace few spaces in monomer name to one space on monomer preview
+
+**Steps to Reproduce**
+1. Switch to Molecules mode using the switcher in the top right corner of the top panel:
+<img width="453" height="115" alt="Image" src="https://github.com/user-attachments/assets/8d0cfed9-945a-42d3-86e6-95cce91c5fa2" />
+
+2. Click on "100%" zoom control in the top right corner.
+<img width="272" height="68" alt="Image" src="https://github.com/user-attachments/assets/9a3df203-1bc5-424c-88b4-9d45f9e2f74d" />
+
+3. Change the zoom value in the input field to "350%" to better interact with the structure.
+<img width="186" height="176" alt="Image" src="https://github.com/user-attachments/assets/3fbcf585-d0cc-4a7b-9223-2cf36eb99605" />
+
+4. Click the folder icon "Open..." in the top left corner of the top panel:
+<img width="268" height="71" alt="Image" src="https://github.com/user-attachments/assets/7b68d6b5-fa31-4ed3-95aa-d6edca0ef07a" />
+
+5. Click on Paste from Clipboard:
+<img width="438" height="212" alt="Image" src="https://github.com/user-attachments/assets/f30637e9-2ef3-4570-b640-b0f1ab938a55" />
+
+6. Copy this SMILES string: 
+`BrBr`
+
+7. Paste it into Open Structure pop-up
+8. Click on "Add to Canvas" button:
+<img width="563" height="418" alt="Image" src="https://github.com/user-attachments/assets/2dc99b47-4602-4d2c-9b3b-8e9018a0da42" />
+
+9. Click on the Canvas to place the chemical structure:
+<img width="260" height="110" alt="Image" src="https://github.com/user-attachments/assets/6ea53e8a-acfa-44f3-b5b5-d53eb4f6f547" />
+
+10. Click the Rectangle Selection tool (second icon in the left panel): 
+<img width="62" height="181" alt="Image" src="https://github.com/user-attachments/assets/e23ba506-d313-4732-8766-a8334117d254" />
+
+11. With the Rectangle Selection tool, place the cursor above and to the left of the Br atom. Hold the left mouse button and drag to select the Br atom and the bond. Leave the second Br atom unselected:
+<img width="285" height="144" alt="Image" src="https://github.com/user-attachments/assets/86c42cb0-e449-450c-bf90-3c5f759f1333" />
+
+12. Click the "Create a monomer" button in the middle of the left panel.  
+Note: This button becomes available only after a bond and an atom are selected. This button is located right after the "R-Group Label" tool.
+<img width="49" height="137" alt="Image" src="https://github.com/user-attachments/assets/33202f40-d5fb-49a9-a6f9-9a6a7e4fded3" />
+
+13. In the Attributes pop-up, select "CHEM" in the Type dropdown.
+14. In the Symbol field, enter: LongName.
+15. In the Name field, copy and paste the following text exactly as shown:
+`1 2  3   4    5     6       End`
+16. Click the "Submit" button:
+<img width="335" height="896" alt="Image" src="https://github.com/user-attachments/assets/41e79446-09ea-414c-a889-d37288febced" />
+
+17. Switch to Macromolecules mode using the switcher in the top right corner of the top panel: 
+<img width="446" height="104" alt="Image" src="https://github.com/user-attachments/assets/9e8253a0-c525-4bc0-b332-ccd4664458b8" />
+
+18. Hover the mouse over the monomer on the canvas.
+
+**Actual behavior**
+- Preview tooltip title is without spacing: `1 2 3 4 5 6 End`
+<img width="408" height="416" alt="Image" src="https://github.com/user-attachments/assets/6d2ed2ef-521a-4197-a5ca-563a84dcad8e" />
+
+**Expected behavior**
+- Preview tooltip title is with spacing: `1 2  3   4    5     6       End`
+
+</details>
+
+<details>
+<summary><strong>Bug Report for Macromolecules mode, example based on #7395 — click to expand</strong></summary>
+
+**Title:** Line between Paste option and Create RNA antisense strand option is missing in the context menu 
+
+1. Switch to Macromolecules mode using the switcher in the top right corner of the top panel: 
+<img width="349" height="106" alt="Image" src="https://github.com/user-attachments/assets/2b22b457-4315-4e19-9ee2-f5a5f7d00c1a" />
+
+2. Click on the “A” button in the top panel:
+<img width="901" height="47" alt="Image" src="https://github.com/user-attachments/assets/0c14bf77-d6e1-44b8-8606-6c2b7e8cba1c" />
+
+3. Select the third option "Switch to flex layout mode":
+<img width="395" height="154" alt="Image" src="https://github.com/user-attachments/assets/dd1ed9e7-01f1-4f88-ae63-8d275d9cf270" />
+
+4. Click on Folder icon "Open...":
+<img width="280" height="55" alt="Image" src="https://github.com/user-attachments/assets/b1d356cc-5a2a-4738-8614-e80b92a90d00" />
+
+5. Click on the first option "PASTE FROM CLIPBOARD":
+<img width="450" height="221" alt="Image" src="https://github.com/user-attachments/assets/cccf5567-e81d-4174-85e9-61e130827291" />
+
+6. Click on "Ket" at the left bottom area of "Open Structure" modal window:
+<img width="633" height="420" alt="Image" src="https://github.com/user-attachments/assets/9ee5bba7-a190-41cc-b0f3-4aeea91f651c" />
+
+7. Select "HELM" option in dropdown:
+<img width="629" height="582" alt="Image" src="https://github.com/user-attachments/assets/7b27f236-ef46-448e-9367-ff3309c7aaa1" />
+
+8. Copy this exact HELM string: 
+`RNA1{r(A)p}$$$$V2.0`
+
+9. Paste the copied text into the "Open Structure" modal window
+10. Click the "Add to Canvas" button:
+<img width="629" height="422" alt="Image" src="https://github.com/user-attachments/assets/5943bc9a-db1c-4706-a26b-22551c8361da" />
+
+11. Click the Rectangle Selection tool (second icon in the left panel): 
+<img width="62" height="181" alt="Image" src="https://github.com/user-attachments/assets/e23ba506-d313-4732-8766-a8334117d254" />
+
+12. Left-click and drag to select the entire chemical structure placed on the Canvas in Step 10:
+<img width="230" height="236" alt="Image" src="https://github.com/user-attachments/assets/8099663b-a2d5-4383-97ad-462f3767a579" />
+
+13. Right-click on any monomer on the Canvas to open context menu
+
+**Actual behavior**
+- Line between `Paste` option and `Create RNA antisense strand` option is missing
+<img width="240" height="276" alt="Image" src="https://github.com/user-attachments/assets/5fe5ba0e-e4a4-41ba-8d8d-a8b30605d829" />
+
+**Expected behavior**
+- Line between `Paste` option and `Create RNA antisense strand` option is in place
+<img width="238" height="267" alt="Image" src="https://github.com/user-attachments/assets/e05b22f1-dc3e-4423-96da-b7cd27f416c9" />
+
+</details>
 
 ---
 
