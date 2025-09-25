@@ -4,6 +4,7 @@
 - [Introduction](#introduction)
 - [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports-for-reproduction-by-chatgpt-agent)
 - [2. Bug Report Examples](#2-bug-report-examples)
+- [3. How to interact with ChatGPT agent mode](#3-how-to-interact-with-chatgpt-agent-mode)
 
 ## Introduction
 
@@ -24,7 +25,7 @@ A well-written bug report is critical for reproducibility, especially when execu
 
 💡 **Tip:** Make sure that bug covers only one clearly defined issue.
 
-💡 **Tip:** Iterate with ChatGPT in usual chat mode to refine bug descriptions into agent-friendly wording in case of questions.
+💡 **Tip:** Iterate with ChatGPT in usual chat mode to refine bug descriptions into agent-friendly wording in case of any doubts.
 
 ### 🔹 Essential Sections 
 
@@ -49,7 +50,7 @@ A well-written bug report is critical for reproducibility, especially when execu
 4. **Steps to Reproduce**
 
    * Simple, atomic steps (one action = one step).
-   * Include every switch, mode change, or format selection explicitly.
+   * Simplify wording, explicitly document any implicit/hidden steps (every switch, mode change, format selection...).
    * For each step, include focused screenshots of relevant UI elements with highlighted controls (not entire screens).
    * Use green highlights — they are easier for the agent to detect and less likely to be confused with error states
    * Highlight tool and button locations explicitly (toolbar, popup, hotkey, top/left panel). Where possible, specify relative placement, e.g., “top toolbar, first button from the left,” or “left panel, second button right after X”. 
@@ -241,38 +242,178 @@ Note: This button becomes available only after a bond and an atom are selected. 
 
 ---
 
-## 3. Agent Mode Test Environment Limitations
+## . Script for Bug Reproduction with ChatGPT Agent Mode
 
-There are technical restrictions in Agent Mode that testers must be aware of:
+1. Reproduce the bug manually
 
-* ❌ **DevTools are unavailable** → console errors and network requests cannot be inspected.
-* ❌ **Zip files are not supported** → uploading and extracting is not possible. Use text formats (HELM, IDT strings) instead.
+2. Make the bug report **agent-compliant** according to this guide (see sections 1 and 2).  
+3. Start new GPT chat and select **Agent mode**:
+<img width="904" height="498" alt="image" src="https://github.com/user-attachments/assets/f2c41f33-5e68-46e1-9dc5-78742d1aa211" />
+
+⚠️ **Note:** To avoid previous results affecting new agent runs, use the following memory settings:
+<img width="605" height="531" alt="image" src="https://github.com/user-attachments/assets/ff6baa90-9458-467c-8d1a-fddc493c941c" />
+
+💡 **Tip:** Here you can see the number of available requests. The limit is **40 requests per month**, and it refreshes monthly.  
+Because requests are limited, make sure to use them effectively — one prompt in chat equals **1 agent request**.   
+
+⚠️ **Note:** You can also take over control manually during the session. Pay attention, that connecting directly to the agent’s desktop also consumes requests and reduces the number of runs available for testing:
+
+<img width="860" height="354" alt="image" src="https://github.com/user-attachments/assets/4c1a29dd-83c6-448a-84b7-91051e75c829" />
+
+4. Add a prompt (e.g.: to reproduce 1 bug, for more examples check !!!section!!! below):
+`Check the bug: https://github.com/epam/ketcher/issues/7746
+Use the environment: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html 
+Browser: Google Chrome.  
+Before the test, open a new browser tab with Ketcher.`
+
+5. Run the agent and wait until it completes.  
+Do **not** stop the agent or send other requests in the same chat during execution.  
+Click on **“Share”** and copy the link to get a shared execution URL.  
+Full execution details will also be available in the shared session:
+<img width="866" height="352" alt="image" src="https://github.com/user-attachments/assets/290f2815-2ada-4c88-9ca9-5bc1baeddfd7" />
+
+6. Review the shared agent execution and verify whether the defect is reproducible.  
+Make sure it is not a **false positive** (the agent reported reproducible, but review did not confirm) or **false negative** (the agent reported not reproducible, but that’s incorrect).
+During the review of the agent’s session, it is useful to check the playback mode (video-style rewind) to follow the flow of actions:
+<img width="703" height="534" alt="image" src="https://github.com/user-attachments/assets/9705a566-4207-4f72-8efb-09b4b11b79cc" />
+
+⚠️ **Note:** Sometimes the display may freeze: the agent’s “thoughts” are shown, but screenshots are missing or outdated — just refresh the page.
+It is also helpful to use the “activity mode”, where the entire session is split into a sequence of screenshots for easier step-by-step analysis:
+<img width="733" height="173" alt="image" src="https://github.com/user-attachments/assets/6b9d8b5f-5156-4897-a6e9-a6b070b5fa8c" />
+
+<img width="691" height="322" alt="image" src="https://github.com/user-attachments/assets/8b638153-9965-49f2-a6a9-671faa21b339" />
+
+7. Add a GitHub label based on the reproduction result:  
+ • **GPT Ready** — if the issue is successfully reproduced by the agent.  
+ • **GPT not Ready** — if the reproduction is unsuccessful or results in a false positive/negative.  
+In both cases, include the link to the agent’s execution.  
+
+8. Fill in agent-run report (check the template in the !!!section!!! below):
+- Use the following heading format (Heading 2 in Word) so you can quickly navigate through reports: Bug [number]: Agent-Run [number] – [Status] – [Duration] – [Initials] – [Date]:
+<img width="507" height="250" alt="image" src="https://github.com/user-attachments/assets/c28aeb60-3d67-45b7-a96a-982b21d8e14d" />
+
+- When filling in the report, include the **Reproduction Result** (GPT Ready or GPT not Ready).
+- Also, include the **Agent’s Result** (What agent decided).  
+- Then provide Reproduction Details — whether the bug was reproduced or not by agent, note if the result was a false positive, or if the execution was stopped manually, or execution error occurs, analyze the total execution time (and changes if it’s not the first run). Finally, describe any difficulties the agent encountered, and mention any other relevant observations.
+- If you have nothing to add in some fields, write n/a — don’t duplicate existing information.
+- Save it locally in **.docx format**
+- After completing a batch of defects, share the consolidated .docx report in the team chat.
+⚠️ **Note:** Do not delete the chat. Once a chat is deleted, the share link becomes unavailable. 
 
 ---
 
-## 4. Agent Mode Specific Behavior
+## Template for Agent Run
+### Blank Template (copy & fill in)
 
-When testing multiple bugs in sequence, ChatGPT may run into issues:
+```
+Heading: Bug [number]: Agent-Run-[number] – [Status] – [Duration] – [Initials] – [Date]
 
-* After **more than three bugs in a single run**, the agent may:
+Date: [dd.mm.yy]
 
-  * Lose track of steps.
-  * Stop mid-execution with an error.
-  * Get stuck in *thinking* state without finishing.
+Bug link: [URL to GitHub issue]
 
-👉 **Best practice:** Test only **2–3 bugs per run** to ensure stable execution.
+Bug steps number: [total number of steps in bug report]
+
+Prompt Version: [version number or paste your prompt]
+
+Changes made to the bug steps before reproducing: [describe modifications, if any]
+
+Link to the agent’s execution: [URL to shared agent run]
+
+Agent’s problems: [list steps & exact issues (e.g., Rectangle Selection, Bond Tool...)]
+
+Execution time: [total time]
+
+Details of reproduction: [short description whether bug was reproduced]
+
+What can be improved in the bug: [hypotheses for next run]
+
+What can be improved in the prompt: [notes for next iteration]
+
+What can be improved in the report: [meta-notes on reporting]
+```
+
+### Example filled in
+
+Heading: Bug 7746: Agent-Run-1 – GPT Ready – 25m – IM – 02.09.25
+
+Date: 02.09.25
+
+Bug link: https://github.com/epam/ketcher/issues/7126
+
+Bug steps number: 13
+
+Prompt Version: 1 (common version)
+
+Changes made to the bug steps before reproducing: adjusted step 5 (selection method), simplified structure
+
+Link to the agent’s execution: https://chatgpt.com/share/68bf03f0-15e0-8008-af78-b00456e3bf07
+
+Agent’s problems: step 7 (Rectangle Selection), step 9 (Bond Tool)
+
+Execution time: 25m
+
+Details of reproduction: bug fully reproduced, agent behavior consistent with manual repro
+
+What can be improved in the bug: clarify step 9 description
+
+What can be improved in the prompt: n/a
+
+What can be improved in the report: n/a
+
+💡 **Tip:** You can find more examples in previous research doc (see comments of [#7758](https://github.com/epam/ketcher/issues/7758))
 
 ---
+## 5. How to Write Effective Agent Mode Requests
+### Key Rules to Reproduce 1 Bug
+- Initially, use a simple prompt version below for the initial two successful runs.
+- Don't forget to include correct links to bug and environment in a=the prompt for agent;
+- After stable reproducibility is confirmed, it makes sense to switch to complicated prompt version below, which include all critical elements: strict step order, explicit link usage, comparison with expected behavior, clear result categories (Reproducible / Not reproducible / Not reproduced, but not sure), and a mandatory final screenshot.
+⚠️ **Note:** As for current analysis prompt improvements mainly help with structure, clarity of result, and avoiding false positives/negatives, but they cannot fully fix weaknesses in selection/unclear bug steps or reduce the time of execution.
 
-## 5. Writing Effective Agent Mode Requests
-
-### Example of Request to Reproduce Only One Bug
+### Examples of Request to Reproduce Only One Bug
+- Simple Prompt Version:
 ```
 Check the bug: https://github.com/epam/ketcher/issues/7746
 Use the environment: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html 
 Browser: Google Chrome.  
 Before the test, open a new browser tab with Ketcher.
 ```
+- Complicated Prompt version:
+```
+1. Open a new tab in Chrome and go to: https://github.com/epam/ketcher/issues/7395
+2. Read the bug report and note the Steps to Reproduce and the Expected behavior.
+3. Open another new tab in Chrome and go to: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html
+4. Follow the bug’s Steps to Reproduce exactly in this environment.
+5. Describe what you observed in the environment.
+6. Compare your observation with the Expected behavior from the bug report, and clearly state the result as one of:
+   - Reproducible — if the bug is visible,
+   - Not reproducible — if the bug does not appear and you are completely sure,
+   - Not reproduced, but not sure — if the result is uncertain.
+7. Always take one final screenshot of the browser showing the outcome before giving your answer. 
+```
+
+### Key Rules to Reproduce Several Bugs
+
+1. **List bugs with direct GitHub links**
+   → Ensures the agent retrieves reproduction steps and details directly.
+
+2. **Always specify the environment**
+   → Exact URL of the testing stand.
+
+3. **Fix the browser explicitly**
+   → Example: *“on Google Chrome browser”*.
+
+4. **Force clean runs with new tabs**
+   → Add *“Before each test, open a new browser tab with Ketcher”*.
+
+5. **Limit bug count per request**
+   → Maximum 2–3 bugs for stability.
+
+⚠️ **Note:** After **more than three bugs in a single run**, the agent may:
+  * Lose track of steps.
+  * Stop mid-execution with an error.
+  * Get stuck in *thinking* state without finishing.
 
 ### Examples of Requests to Reproduce Several Bugs
 
@@ -294,22 +435,30 @@ on the environment https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA
 Before each test, open a new browser tab with Ketcher.
 ```
 
-### Key Rules
+---
 
-1. **List bugs with direct GitHub links**
-   → Ensures the agent retrieves reproduction steps and details directly.
+## 4. Agent Mode Limitations and Specific Behavior
 
-2. **Always specify the environment**
-   → Exact URL of the testing stand.
+Please pay attention on this dueting testing agent mode for bug reproduction: 
 
-3. **Fix the browser explicitly**
-   → Example: *“on Google Chrome browser”*.
+* ❌ **DevTools are unavailable** → console errors and network requests cannot be inspected.
 
-4. **Force clean runs with new tabs**
-   → Add *“Before each test, open a new browser tab with Ketcher”*.
+* ❌ **Zip files are not supported** → uploading and extracting is not possible. Use text formats (HELM, IDT strings) instead.
 
-5. **Limit bug count per request**
-   → Maximum 2–3 bugs for stability.
+* ❌ **Context loss across multiple bugs** → when testing several defects in sequence, the agent may lose context and fail.
+
+* ❌ **Screenshot verification limitations** → issues that rely on cursor position or subtle rendering (e.g., ghost images, slight bond thickness changes) cannot be reliably verified via screenshots and should not be tested with the agent. 
+
+* ✅ **Reliable interactions** → the agent consistently handles clicks that open dropdowns, pop-ups, or context menus. When the bug report includes clear screenshots of where to click, the agent executes these interactions correctly.  
+
+* ⚠️ **Tool-related struggles** → the agent has difficulties with tools such as *Erase*, *Selection*, and *Create Monomer*, which require selecting the tool first and then applying it to the structure. Frequent issues include mis-selecting atoms or bonds, choosing the wrong tool (e.g., *Hand* or *Erase* instead of *Selection*), drawing rectangles incorrectly, or dragging atoms instead of selecting them. 
+
+* ⚠️ **Execution freezes** → sometimes the agent “thinks” but screenshots are missing or outdated; refreshing the page (F5) is required.  
+
+* ⚠️ **Unpredictable execution times** → even stable bugs may vary significantly in run time (for example one run - 5m, next run - 15m for the same bug).  
+
+* ⚠️ **Direct desktop takeover consumes requests** → connecting directly to the agent’s desktop also reduces the number of available runs for testing.  
+
 ---
 
 ## Conclusion
