@@ -2,7 +2,7 @@
 
 ## Table of Content
 - [Introduction](#introduction)
-- [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports-for-reproduction-by-chatgpt-agent)
+- [1. How to Write Bug Reports for Reproduction by ChatGPT Agent](#1-how-to-write-bug-reports-for-reproduction-by-chatgpt-agent)
 - [2. Agent-Compliant Bug Report Examples](#2-agent-compliant-bug-report-examples)
 - [3. Script for Bug Reproduction with ChatGPT Agent Mode](#3-script-for-bug-reproduction-with-chatgpt-agent-mode)
 - [4. Report Template for Agent Run](#4-report-template-for-agent-run)
@@ -26,7 +26,7 @@ The content is based on multiple phases of research, including the study documen
 
 ---
 
-## 1. How to Write Effective Bug Reports for reproduction by ChatGPT agent
+## 1. How to Write Bug Reports for Reproduction by ChatGPT Agent
 
 A well-written bug report is critical for reproducibility, especially when executed by an automated agent.
 
