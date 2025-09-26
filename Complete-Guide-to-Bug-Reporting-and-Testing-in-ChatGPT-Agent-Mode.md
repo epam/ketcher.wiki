@@ -5,7 +5,7 @@
 - [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports-for-reproduction-by-chatgpt-agent)
 - [2. Bug Report Examples](#2-bug-report-examples)
 - [3. Script for Bug Reproduction with ChatGPT Agent Mode](#3-script-for-bug-reproduction-with-chatgpt-agent-mode)
-- [4. Template for Agent Run](#4-template-for-agent-run)
+- [4. Report Template for Agent Run](#4-report-template-for-agent-run)
 - [5. How to Write Effective Agent Mode Requests](#5-how-to-write-effective-agent-mode-requests)
 - [6. Agent Mode Limitations and Specific Behavior](#6-agent-mode-limitations-and-specific-behavior)
 - [Conclusion](#conclusion)
@@ -18,7 +18,7 @@ This guide provides end-to-end best practices for working with Agent Mode, inclu
 * Writing effective bug reports and rules for making them agent-compliant.
 * Examples of bug reports, both archived and up-to-date.
 * A step-by-step script for running bug reproduction with the agent.
-* A reusable template for documenting agent runs.
+* A reusable report template for documenting agent runs.
 * Guidelines for writing effective prompts (for single and multiple bugs).
 * Known limitations of Agent Mode and its specific behavior patterns.
 
@@ -309,7 +309,7 @@ In both cases, include the link to the agent’s execution.
 
 ---
 
-## 4. Template for Agent Run
+## 4. Report Template for Agent Run
 ### Blank Template (copy & fill in)
 
 ```
