@@ -380,6 +380,7 @@ What can be improved in the report: n/a
 - Initially, use a simple prompt version below for the initial two successful runs.
 - Don't forget to include correct links to bug and environment in a=the prompt for agent;
 - After stable reproducibility is confirmed, it makes sense to switch to complicated prompt version below, which include all critical elements: strict step order, explicit link usage, comparison with expected behavior, clear result categories (Reproducible / Not reproducible / Not reproduced, but not sure), and a mandatory final screenshot.
+
 ⚠️ **Note:** As for current analysis prompt improvements mainly help with structure, clarity of result, and avoiding false positives/negatives, but they cannot fully fix weaknesses in selection/unclear bug steps or reduce the time of execution.
 
 ### Examples of Request to Reproduce Only One Bug
