@@ -3,7 +3,7 @@
 ## Table of Content
 - [Introduction](#introduction)
 - [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports-for-reproduction-by-chatgpt-agent)
-- [2. Bug Report Examples](#2-bug-report-examples)
+- [2. Agent-Compliant Bug Report Examples](#2-agent-compliant-bug-report-examples)
 - [3. Script for Bug Reproduction with ChatGPT Agent Mode](#3-script-for-bug-reproduction-with-chatgpt-agent-mode)
 - [4. Report Template for Agent Run](#4-report-template-for-agent-run)
 - [5. How to Write Effective Agent Mode Requests](#5-how-to-write-effective-agent-mode-requests)
@@ -78,7 +78,7 @@ A well-written bug report is critical for reproducibility, especially when execu
 
 ---
 
-## 2. Bug Report Examples 
+## 2. Agent-Compliant Bug Report Examples 
 
 <details>
 <summary><strong>Bug Report Example based on GutHub issue #5225 (outdated — kept for reference) — click to expand</strong></summary>
