@@ -4,18 +4,25 @@
 - [Introduction](#introduction)
 - [1. How to Write Effective Bug Reports](#1-how-to-write-effective-bug-reports-for-reproduction-by-chatgpt-agent)
 - [2. Bug Report Examples](#2-bug-report-examples)
-- [3. How to interact with ChatGPT agent mode](#3-how-to-interact-with-chatgpt-agent-mode)
+- [3. Script for Bug Reproduction with ChatGPT Agent Mode](#3-script-for-bug-reproduction-with-chatgpt-agent-mode)
+- [4. Template for Agent Run](#4-template-for-agent-run)
+- [5. How to Write Effective Agent Mode Requests](#5-how-to-write-effective-agent-mode-requests)
+- [6. Agent Mode Limitations and Specific Behavior](#6-agent-mode-limitations-and-specific-behavior)
+- [Conclusion](#conclusion)
 
 ## Introduction
+**ChatGPT Agent Mode** is a powerful tool for automated bug reproduction and verification in real environments. It reduces manual effort, but requires well-prepared bug reports, structured prompts, and awareness of technical limitations.
 
-**ChatGPT Agent Mode** is a powerful tool for automated bug verification in real environments, reducing manual testing effort. However, for the system to run tests consistently and accurately, bug reports must be well-structured, and requests to the agent must follow strict rules.
+This guide provides end-to-end best practices for working with Agent Mode, including:
 
-This guide provides best practices for:
+* Writing effective bug reports and rules for making them agent-compliant.
+* Examples of bug reports, both archived and up-to-date.
+* A step-by-step script for running bug reproduction with the agent.
+* A reusable template for documenting agent runs.
+* Guidelines for writing effective prompts (for single and multiple bugs).
+* Known limitations of Agent Mode and its specific behavior patterns.
 
-* Writing bug reports.
-* Attaching the right evidence (screenshots, environment details).
-* Formulating effective requests for Agent Mode.
-* Avoiding common pitfalls.
+The content is based on multiple phases of research, including the study documented in [#7758](https://github.com/epam/ketcher/issues/7758), where around 20 bugs were analyzed and reproduced. Insights from that research shaped the recommendations, examples, and templates in this guide. Future improvements and next steps can also be found in the discussion of #7758.
 
 ---
 
@@ -242,7 +249,7 @@ Note: This button becomes available only after a bond and an atom are selected. 
 
 ---
 
-## . Script for Bug Reproduction with ChatGPT Agent Mode
+## 3. Script for Bug Reproduction with ChatGPT Agent Mode
 
 1. Reproduce the bug manually
 
@@ -302,7 +309,7 @@ In both cases, include the link to the agent’s execution.
 
 ---
 
-## Template for Agent Run
+## 4. Template for Agent Run
 ### Blank Template (copy & fill in)
 
 ```
@@ -441,7 +448,7 @@ Before each test, open a new browser tab with Ketcher.
 
 ---
 
-## 4. Agent Mode Limitations and Specific Behavior
+## 6. Agent Mode Limitations and Specific Behavior
 
 Please pay attention on this dueting testing agent mode for bug reproduction: 
 
@@ -451,7 +458,7 @@ Please pay attention on this dueting testing agent mode for bug reproduction:
 
 * ❌ **Context loss across multiple bugs** → when testing several defects in sequence, the agent may lose context and fail.
 
-* ❌ **Screenshot verification limitations** → issues that rely on cursor position or subtle rendering (e.g., ghost images, slight bond thickness changes) cannot be reliably verified via screenshots and should not be tested with the agent. 
+* ❌ **Agent screenshot verification limitations** → issues that depend on cursor position or subtle rendering details on the Canvas cannot be reliably verified through screenshots. For example, ghost images under the cursor are not visible [#7421](https://github.com/epam/ketcher/issues/7421), and slight changes in bond thickness cannot be captured [#7726](https://github.com/epam/ketcher/issues/7726)). Such cases should not be tested with the agent.
 
 * ✅ **Reliable interactions** → the agent consistently handles clicks that open dropdowns, pop-ups, or context menus. When the bug report includes clear screenshots of where to click, the agent executes these interactions correctly.  
 
@@ -467,13 +474,17 @@ Please pay attention on this dueting testing agent mode for bug reproduction:
 
 ## Conclusion
 
-When used correctly, ChatGPT Agent Mode is a valuable assistant for QA testing. The key to reliable results is:
+ChatGPT Agent Mode has proven to be a useful assistant for QA testing when applied correctly. Reliable results depend on:
 
-* Writing structured bug reports with clear steps.
-* Including mandatory screenshots (layout + file format).
-* Respecting environment limitations (no DevTools, no zip files).
-* Limiting test runs to 2–3 bugs per request.
+* Well-structured bug reports with clear steps, screenshots, and environment details.
+* Following a disciplined script for reproductions and documenting outcomes.
+* Using consistent templates for agent-run reports.
+* Writing precise, reproducible prompts that limit ambiguity.
+* Respecting environment limitations (no DevTools, no zip files, issues with complex selection tools).
+* Avoiding overloading a single run — keep to 2–3 bugs per request.
 
-By following this guide, testers can ensure accurate, repeatable results and avoid the common pitfalls of automated testing with AI.
+The practices in this guide are grounded in real research ([#7758](https://github.com/epam/ketcher/issues/7758)) and reflect lessons learned from multiple reproduction sessions. They are not static: new limitations, prompt improvements, and testing strategies will emerge with further experiments. Testers are encouraged to contribute findings back to the shared research thread so the methodology continues to evolve.
+
+By following these practices, QA teams can ensure more accurate, repeatable results and reduce the cost of manual verification with the help of AI.
 
 
