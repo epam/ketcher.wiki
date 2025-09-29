@@ -387,8 +387,11 @@ What can be improved in the report: n/a
 - Simple Prompt Version:
 ```
 Check the bug: https://github.com/epam/ketcher/issues/7746
+
 Use the environment: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html 
+
 Browser: Google Chrome.  
+
 Before the test, open a new browser tab with Ketcher.
 ```
 - Complicated Prompt version:
