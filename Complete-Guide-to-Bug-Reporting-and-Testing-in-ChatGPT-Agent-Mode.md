@@ -408,9 +408,11 @@ Please pay attention on this during the testing agent mode for bug reproduction:
 
 * ⚠️ **Tool-related struggles** → the agent has difficulties with tools such as *Erase*, *Selection*, and *Create Monomer*, which require selecting the tool first and then applying it to the structure. Frequent issues include mis-selecting atoms or bonds, choosing the wrong tool (e.g., *Hand* or *Erase* instead of *Selection*), drawing rectangles incorrectly, or dragging atoms instead of selecting them. 
 
-* ⚠️ **Execution freezes** → sometimes the agent “thinks” but screenshots are missing or outdated; refreshing the page (F5) is required.  
+* ⚠️ **Limited prompt impact** → As for current analysis prompt improvements mainly help with structure, clarity of result, and avoiding false positives/negatives, but they cannot fully fix weaknesses in selection/unclear bug steps or reduce the time of execution.
 
-* ⚠️ **Unpredictable execution times** → even stable bugs may vary significantly in run time (for example one run - 5m, next run - 15m for the same bug).  
+* ⚠️ **Unpredictable execution times** → even stable bugs may vary significantly in run time (for example one run - 5m, next run - 15m for the same bug). 
+
+* ⚠️ **Execution freezes** → sometimes the agent “thinks” but screenshots are missing or outdated; refreshing the page (F5) is required.   
 
 * ⚠️ **Direct desktop takeover consumes requests** → connecting directly to the agent’s desktop also reduces the number of available runs for testing.  
 
