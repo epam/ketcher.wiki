@@ -4,7 +4,7 @@
 - [Introduction](#introduction)
 - [1. How to Write Bug Reports for Reproduction by ChatGPT Agent](#1-how-to-write-bug-reports-for-reproduction-by-chatgpt-agent)
 - [2. Agent-Compliant Bug Report Examples](#2-agent-compliant-bug-report-examples)
-- [3. Script for Bug Reproduction with ChatGPT Agent Mode](#3-script-for-bug-reproduction-with-chatgpt-agent-mode)
+- [3. Bug Reproduction, Data Collection, and ChatGPT Agent Run Analysis Script](#3-bug-reproduction-data-collection-and-chatgpt-agent-run-analysis-script)
 - [4. Report Template for Agent Run](#4-report-template-for-agent-run)
 - [5. How to Write Effective Agent Mode Requests](#5-how-to-write-effective-agent-mode-requests)
 - [6. Agent Mode Limitations and Specific Behavior](#6-agent-mode-limitations-and-specific-behavior)
@@ -79,60 +79,6 @@ A well-written bug report is critical for reproducibility, especially when execu
 ---
 
 ## 2. Agent-Compliant Bug Report Examples 
-
-<details>
-<summary><strong>Bug Report Example based on GutHub issue #5225 (outdated — kept for reference) — click to expand</strong></summary>
-
-**Title:** IDT alias missing in tooltip after pasting IDT string via "Paste from Clipboard"
-
-**Environment:**
-- URL: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html
-- Browser: Chrome (latest)
-- OS: macOS Sonoma
-- App version: Ketcher v3.x
-
-**Preconditions:**
-- Launch Ketcher in a new tab.
-
-**Steps to Reproduce:**
-1. Go to Macromolecules mode.
-2. Click on the “A” (layout switch) button in the top panel.  → screenshot required.
-
-<img width="1095" height="315" alt="Image" src="https://github.com/user-attachments/assets/961c2e74-1797-4c88-973a-5bb328054ee1" />
-
-3. Switch to **Flex layout** → screenshot required.
-
-<img width="1091" height="281" alt="Image" src="https://github.com/user-attachments/assets/ecf0f057-36d9-437c-a822-c3e862ea19c1" />
-
-4. Clear the canvas.
-5. Click the **"Open Structure"** icon (📂).  → screenshot required.
-
-<img width="1094" height="325" alt="Image" src="https://github.com/user-attachments/assets/87be2871-a7de-4149-a7ee-059e32bebca2" />
-
-6. Choose **"Paste from Clipboard"**.
-7. Click on "Ket"  → screenshot required.
-
-<img width="1084" height="777" alt="Image" src="https://github.com/user-attachments/assets/6111b201-7bb9-403b-9d4d-bccc6496cc6b" />
-
-8. Select format = IDT.
-
-<img width="1088" height="765" alt="Image" src="https://github.com/user-attachments/assets/47e91d7e-b678-4963-a740-13b53940cc50" />
-
-9. Paste `/5ThyMe-dC/`.
-10. Click **"Add to Canvas"**.
-11. Hover over the monomer.
-
-**Actual Result:**
-- Tooltip does not display the IDT alias.
-
-![Image](https://github.com/user-attachments/assets/f69d099b-d58c-4363-9dfd-4a65f5ca2ef3)
-
-**Expected Result:**
-- Tooltip should display alias `/5ThyMe-dC/`.
-
-![Image](https://github.com/user-attachments/assets/df891244-c25e-4616-8aad-da6a655841d2)
-
-</details>
 
 <details>
 <summary><strong>Bug Report for Molecules mode, example based on #7746 — click to expand</strong></summary>
@@ -249,16 +195,13 @@ Note: This button becomes available only after a bond and an atom are selected. 
 
 ---
 
-## 3. Script for Bug Reproduction with ChatGPT Agent Mode
+## 3. Bug Reproduction, Data Collection, and ChatGPT Agent Run Analysis Script
 
 1. Reproduce the bug manually
 
 2. Make the bug report **agent-compliant** according to this guide (see sections 1 and 2).  
 3. Start new GPT chat and select **Agent mode**:
 <img width="904" height="498" alt="image" src="https://github.com/user-attachments/assets/f2c41f33-5e68-46e1-9dc5-78742d1aa211" />
-
-⚠️ **Note:** To avoid previous results affecting new agent runs, use the following memory settings:
-<img width="605" height="531" alt="image" src="https://github.com/user-attachments/assets/ff6baa90-9458-467c-8d1a-fddc493c941c" />
 
 💡 **Tip:** Here you can see the number of available requests. The limit is **40 requests per month**, and it refreshes monthly.  
 Because requests are limited, make sure to use them effectively — one prompt in chat equals **1 agent request**.   
@@ -267,11 +210,24 @@ Because requests are limited, make sure to use them effectively — one prompt i
 
 <img width="860" height="354" alt="image" src="https://github.com/user-attachments/assets/4c1a29dd-83c6-448a-84b7-91051e75c829" />
 
-4. Add a prompt (e.g.: to reproduce 1 bug, for more examples check !!!section!!! below):
-`Check the bug: https://github.com/epam/ketcher/issues/7746
-Use the environment: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html 
-Browser: Google Chrome.  
-Before the test, open a new browser tab with Ketcher.`
+<details><summary>💡<strong> Tip </strong>: Use the following memory settings if you want to avoid previous results affecting new agent runs - <strong>click to expand</strong></summary>
+<img width="605" height="531" alt="image" src="https://github.com/user-attachments/assets/ff6baa90-9458-467c-8d1a-fddc493c941c" />
+</details>
+
+4. Add a prompt (e.g.: to reproduce 1 bug, for more examples check section 5 below):
+
+```
+1. Open a new tab in Chrome and go to: https://github.com/epam/ketcher/issues/7395
+2. Read the bug report and note the Steps to Reproduce and the Expected behavior.
+3. Open another new tab in Chrome and go to: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html
+4. Follow the bug’s Steps to Reproduce exactly in this environment.
+5. Describe what you observed in the environment.
+6. Compare your observation with the Expected behavior from the bug report, and clearly state the result as one of:
+   - Reproducible — if the bug is visible,
+   - Not reproducible — if the bug does not appear and you are completely sure,
+   - Not reproduced, but not sure — if the result is uncertain.
+7. Always take one final screenshot of the browser showing the outcome before giving your answer. 
+```
 
 5. Run the agent and wait until it completes.  
 Do **not** stop the agent or send other requests in the same chat during execution.  
@@ -295,7 +251,7 @@ It is also helpful to use the “activity mode”, where the entire session is s
  • **GPT not Ready** — if the reproduction is unsuccessful or results in a false positive/negative.  
 In both cases, include the link to the agent’s execution.  
 
-8. Fill in agent-run report (check the template in the !!!section!!! below):
+8. NEED TO BE UPDATED - Fill in agent-run report (see the template in the section 4 below):
 - Use the following heading format (Heading 2 in Word) so you can quickly navigate through reports: Bug [number]: Agent-Run [number] – [Status] – [Duration] – [Initials] – [Date]:
 <img width="507" height="250" alt="image" src="https://github.com/user-attachments/assets/c28aeb60-3d67-45b7-a96a-982b21d8e14d" />
 
@@ -305,11 +261,13 @@ In both cases, include the link to the agent’s execution.
 - If you have nothing to add in some fields, write n/a — don’t duplicate existing information.
 - Save it locally in **.docx format**
 - After completing a batch of defects, share the consolidated .docx report in the team chat.
+
 ⚠️ **Note:** Do not delete the chat. Once a chat is deleted, the share link becomes unavailable. 
 
 ---
 
 ## 4. Report Template for Agent Run
+NEED TO BE UPDATED 
 ### Blank Template (copy & fill in)
 
 ```
@@ -377,24 +335,14 @@ What can be improved in the report: n/a
 ---
 ## 5. How to Write Effective Agent Mode Requests
 ### Key Rules to Reproduce 1 Bug
-- Initially, use a simple prompt version below for the initial two successful runs.
-- Don't forget to include correct links to bug and environment in a=the prompt for agent;
-- After stable reproducibility is confirmed, it makes sense to switch to complicated prompt version below, which include all critical elements: strict step order, explicit link usage, comparison with expected behavior, clear result categories (Reproducible / Not reproducible / Not reproduced, but not sure), and a mandatory final screenshot.
+- Always include the correct links to both the bug and the environment in the prompt.
+- The example prompt below should be treated as a draft version. It is not final and requires more successful runs to confirm its stability.
+- This draft prompt already includes all critical elements: strict step order, explicit link usage, comparison with expected behavior, clear result categories (Reproducible / Not reproducible / Not reproduced, but not sure), and a mandatory final screenshot.
+- After several runs, you may simplify the prompt for efficiency or extend it with additional clarifications if the agent still struggles.
 
 ⚠️ **Note:** As for current analysis prompt improvements mainly help with structure, clarity of result, and avoiding false positives/negatives, but they cannot fully fix weaknesses in selection/unclear bug steps or reduce the time of execution.
 
-### Examples of Request to Reproduce Only One Bug
-- Simple Prompt Version:
-```
-Check the bug: https://github.com/epam/ketcher/issues/7746
-
-Use the environment: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html 
-
-Browser: Google Chrome.  
-
-Before the test, open a new browser tab with Ketcher.
-```
-- Complicated Prompt version:
+### Example of Request to Reproduce Only One Bug
 ```
 1. Open a new tab in Chrome and go to: https://github.com/epam/ketcher/issues/7395
 2. Read the bug report and note the Steps to Reproduce and the Expected behavior.
@@ -430,7 +378,7 @@ Before the test, open a new browser tab with Ketcher.
   * Stop mid-execution with an error.
   * Get stuck in *thinking* state without finishing.
 
-### Examples of Requests to Reproduce Several Bugs
+### Example of Request to Reproduce Several Bugs
 
 ```
 Check that the bugs: 
@@ -441,20 +389,12 @@ on the environment https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA
 on Google Chrome browser. 
 Before each test, open a new browser tab with Ketcher.
 ```
-```
-Check that the bugs:
-https://github.com/epam/ketcher/issues/5367
-https://github.com/epam/ketcher/issues/5519
-https://github.com/epam/ketcher/issues/4739
-on the environment https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html on Google Chrome browser. 
-Before each test, open a new browser tab with Ketcher.
-```
 
 ---
 
 ## 6. Agent Mode Limitations and Specific Behavior
 
-Please pay attention on this dueting testing agent mode for bug reproduction: 
+Please pay attention on this during the testing agent mode for bug reproduction: 
 
 * ❌ **DevTools are unavailable** → console errors and network requests cannot be inspected.
 
