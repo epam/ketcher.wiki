@@ -5,9 +5,8 @@
 - [1. How to Write Bug Reports for Reproduction by ChatGPT Agent](#1-how-to-write-bug-reports-for-reproduction-by-chatgpt-agent)
 - [2. Agent-Compliant Bug Report Examples](#2-agent-compliant-bug-report-examples)
 - [3. Bug Reproduction, Data Collection, and ChatGPT Agent Run Analysis Script](#3-bug-reproduction-data-collection-and-chatgpt-agent-run-analysis-script)
-- [4. Report Template for Agent Run](#4-report-template-for-agent-run)
-- [5. How to Write Effective Agent Mode Requests](#5-how-to-write-effective-agent-mode-requests)
-- [6. Agent Mode Limitations and Specific Behavior](#6-agent-mode-limitations-and-specific-behavior)
+- [4. How to Write Effective Agent Mode Requests](#4-how-to-write-effective-agent-mode-requests)
+- [5. Agent Mode Limitations and Specific Behavior](#5-agent-mode-limitations-and-specific-behavior)
 - [Conclusion](#conclusion)
 
 ## Introduction
@@ -232,8 +231,10 @@ Because requests are limited, make sure to use them effectively — one prompt i
 5. Run the agent and wait until it completes.  
 Do **not** stop the agent or send other requests in the same chat during execution.  
 Click on **“Share”** and copy the link to get a shared execution URL.  
-Full execution details will also be available in the shared session:
+Full execution details are available in the shared session:
 <img width="866" height="352" alt="image" src="https://github.com/user-attachments/assets/290f2815-2ada-4c88-9ca9-5bc1baeddfd7" />
+
+⚠️ **Note:** Do not delete the chat. Once a chat is deleted, the share link becomes unavailable. 
 
 6. Review the shared agent execution and verify whether the defect is reproducible.  
 Make sure it is not a **false positive** (the agent reported reproducible, but review did not confirm) or **false negative** (the agent reported not reproducible, but that’s incorrect).
@@ -241,99 +242,47 @@ During the review of the agent’s session, it is useful to check the playback m
 <img width="703" height="534" alt="image" src="https://github.com/user-attachments/assets/9705a566-4207-4f72-8efb-09b4b11b79cc" />
 
 ⚠️ **Note:** Sometimes the display may freeze: the agent’s “thoughts” are shown, but screenshots are missing or outdated — just refresh the page.
+
 It is also helpful to use the “activity mode”, where the entire session is split into a sequence of screenshots for easier step-by-step analysis:
 <img width="733" height="173" alt="image" src="https://github.com/user-attachments/assets/6b9d8b5f-5156-4897-a6e9-a6b070b5fa8c" />
 
 <img width="691" height="322" alt="image" src="https://github.com/user-attachments/assets/8b638153-9965-49f2-a6a9-671faa21b339" />
 
-7. Add a GitHub label based on the reproduction result:  
- • **GPT Ready** — if the issue is successfully reproduced by the agent.  
- • **GPT not Ready** — if the reproduction is unsuccessful or results in a false positive/negative.  
-In both cases, include the link to the agent’s execution.  
+7. Add a GitHub label to bug based on the reproduction result:  
+- **GPT Ready** — if the issue is successfully reproduced by the agent. 
 
-8. NEED TO BE UPDATED - Fill in agent-run report (see the template in the section 4 below):
-- Use the following heading format (Heading 2 in Word) so you can quickly navigate through reports: Bug [number]: Agent-Run [number] – [Status] – [Duration] – [Initials] – [Date]:
-<img width="507" height="250" alt="image" src="https://github.com/user-attachments/assets/c28aeb60-3d67-45b7-a96a-982b21d8e14d" />
+⚠️ **Note**: It makes sense to apply this label to the bug in GitHub after at least two consecutive successful runs.
+ 
+- **GPT not Ready** — if the reproduction is unsuccessful or results in a false positive/negative.  
+In both cases, include a comment with the result, duration of run and the link to the agent’s execution.  
 
-- When filling in the report, include the **Reproduction Result** (GPT Ready or GPT not Ready).
-- Also, include the **Agent’s Result** (What agent decided).  
-- Then provide Reproduction Details — whether the bug was reproduced or not by agent, note if the result was a false positive, or if the execution was stopped manually, or execution error occurs, analyze the total execution time (and changes if it’s not the first run). Finally, describe any difficulties the agent encountered, and mention any other relevant observations.
-- If you have nothing to add in some fields, write n/a — don’t duplicate existing information.
-- Save it locally in **.docx format**
-- After completing a batch of defects, share the consolidated .docx report in the team chat.
+8. Fill in agent-run report on [Google Sheets](https://docs.google.com/spreadsheets/d/1w_KHJ3u-tVLRqkBdH7yGD-ilxXiFGFsKSNa3gJd1Lus/edit?usp=sharing) the following fields (check the table for examples):
+- **Bug link**: URL to GitHub issue (e.g., =HYPERLINK("https://github.com/epam/ketcher/issues/7746", "#7746"))
+- **Run**: Number of the run for this bug
+- **Reproduction Result**: Label indicating reproduction status (GPT Ready / GPT not Ready). 
 
-⚠️ **Note:** Do not delete the chat. Once a chat is deleted, the share link becomes unavailable. 
+⚠️ **Note**: It makes sense to apply this label to the bug in GitHub after at least two consecutive successful runs.
 
----
-
-## 4. Report Template for Agent Run
-NEED TO BE UPDATED 
-### Blank Template (copy & fill in)
-
-```
-Heading: Bug [number]: Agent-Run-[number] – [Status] – [Duration] – [Initials] – [Date]
-
-Date: [dd.mm.yy]
-
-Bug link: [URL to GitHub issue]
-
-Bug steps number: [total number of steps in bug report]
-
-Prompt Version: [version number or paste your prompt]
-
-Changes made to the bug steps before reproducing: [describe modifications, if any]
-
-Link to the agent’s execution: [URL to shared agent run]
-
-Agent’s problems: [list steps & exact issues (e.g., Rectangle Selection, Bond Tool...)]
-
-Execution time: [total time]
-
-Reproduction Result: [GPT Ready / GPT not Ready]
-
-Agent's Result: [what agent concluded]
-
-Details of reproduction: [short description whether bug was reproduced]
-
-What can be improved in the bug: [hypotheses for next run]
-
-What can be improved in the prompt: [notes for next iteration]
-
-What can be improved in the report: [meta-notes on reporting]
-```
-
-### Example filled in
-
-Heading: Bug 7746: Agent-Run-1 – GPT Ready – 25m – IM – 02.09.25
-
-Date: 02.09.25
-
-Bug link: https://github.com/epam/ketcher/issues/7126
-
-Bug steps number: 13
-
-Prompt Version: 1 (common version)
-
-Changes made to the bug steps before reproducing: adjusted step 5 (selection method), simplified structure
-
-Link to the agent’s execution: https://chatgpt.com/share/68bf03f0-15e0-8008-af78-b00456e3bf07
-
-Agent’s problems: step 7 (Rectangle Selection), step 9 (Bond Tool)
-
-Execution time: 25m
-
-Details of reproduction: bug fully reproduced, agent behavior consistent with manual repro
-
-What can be improved in the bug: clarify step 9 description
-
-What can be improved in the prompt: n/a
-
-What can be improved in the report: n/a
-
-💡 **Tip:** You can find more examples in previous research doc (see comments of [#7758](https://github.com/epam/ketcher/issues/7758))
+- **Duration**: Total execution time
+- **Researcher**: Name of the person who performed the run
+- **Date**: Date of the run (dd.mm.yy)
+- **Link to execution**: URL to the shared agent run (e.g., https://chatgpt.com/share/68cd370c-6338-8008-a987-f1616e37d189)
+- **Changes before reproduction**: Describe any modifications made to the bug steps, if applicable
+- **Steps number**: Total number of steps in the bug report
+- **Prompt Version**: Version number used (if new, add a new version on the second tab of the document "Prompts")
+- **Agent’s problems**: List the steps and exact issues encountered (e.g., Rectangle Selection, Bond Tool)
+- **Agent's Result**: Outcome or conclusion reached by the agent
+- **Details of reproduction**: 
+    - Brief description of whether the bug was reproduced, as confirmed by reviewing the shared agent run session. 
+    - Note if the result was a false positive, if execution was stopped manually, or if an execution error occurred. 
+    - Analyze the total execution time and any changes if it’s not the first run. 
+    - Describe any difficulties the agent encountered and any other relevant observations.
+- **What can be improved in the bug**: Hypotheses or suggestions for the next run
+- **What can be improved in the prompt**: Notes for the next iteration
+- **What can be improved in the report**: Meta-notes on reporting quality or format
 
 ---
-## 5. How to Write Effective Agent Mode Requests
+## 4. How to Write Effective Agent Mode Requests
 ### Key Rules to Reproduce 1 Bug
 - Always include the correct links to both the bug and the environment in the prompt.
 - The example prompt below should be treated as a draft version. It is not final and requires more successful runs to confirm its stability.
@@ -392,7 +341,7 @@ Before each test, open a new browser tab with Ketcher.
 
 ---
 
-## 6. Agent Mode Limitations and Specific Behavior
+## 5. Agent Mode Limitations and Specific Behavior
 
 Please pay attention on this during the testing agent mode for bug reproduction: 
 
