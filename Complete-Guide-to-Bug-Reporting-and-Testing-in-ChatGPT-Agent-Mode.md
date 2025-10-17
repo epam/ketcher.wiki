@@ -347,7 +347,7 @@ Please pay attention on this during the testing agent mode for bug reproduction:
 
 * ❌ **DevTools are unavailable** → console errors and network requests cannot be inspected.
 
-* ❌ **Zip files are not supported** → uploading and extracting is not possible. Use text formats (HELM, IDT strings) instead.
+* ❌ **Zip files and other attachments are not supported** → Agent can't download and access files attached to Github issue. Use text formats (HELM, IDT strings) instead. Agent has difficulties with copying text from quotes, so it's better to put structure into code block instead. If the structure is too big (GitHub issue bodies are limited to 65,536 characters) you can put it into [Github gist](https://gist.github.com/) and add link into the description.
 
 * ❌ **Context loss across multiple bugs** → when testing several defects in sequence, the agent may lose context and fail.
 
