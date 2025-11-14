@@ -357,6 +357,8 @@ Please pay attention on this during the testing agent mode for bug reproduction:
 
 * ⚠️ **Tool-related struggles** → the agent has difficulties with tools such as *Erase*, *Selection*, and *Create Monomer*, which require selecting the tool first and then applying it to the structure. Frequent issues include mis-selecting atoms or bonds, choosing the wrong tool (e.g., *Hand* or *Erase* instead of *Selection*), drawing rectangles incorrectly, or dragging atoms instead of selecting them. 
 
+* ⚠️ **Agent is not able to open filed saved from the browser** → Currently it might be not possible to verify bugs where structure should be saved into file if there is no workaround (e.g. if structure should be saved to PNG/SVG it might be possible to verify bug using preview in file saving popup)
+ 
 * ⚠️ **Limited prompt impact** → As for current analysis prompt improvements mainly help with structure, clarity of result, and avoiding false positives/negatives, but they cannot fully fix weaknesses in selection/unclear bug steps or reduce the time of execution.
 
 * ⚠️ **Unpredictable execution times** → even stable bugs may vary significantly in run time (for example one run - 5m, next run - 15m for the same bug). 
