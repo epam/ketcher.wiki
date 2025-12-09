@@ -216,6 +216,7 @@ Because requests are limited, make sure to use them effectively — one prompt i
 4. Add a prompt (e.g.: to reproduce 1 bug, for more examples check section 5 below):
 
 ```
+Use https://raw.githubusercontent.com/epam/ketcher/refs/heads/master/documentation/help.md as a primary reference
 1. Open a new tab in Chrome and go to: https://github.com/epam/ketcher/issues/7395
 2. Read the bug report and note the Steps to Reproduce and the Expected behavior.
 3. Open another new tab in Chrome and go to: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html
@@ -293,6 +294,7 @@ In both cases, include a comment with the result, duration of run and the link t
 
 ### Example of Request to Reproduce Only One Bug
 ```
+Use https://raw.githubusercontent.com/epam/ketcher/refs/heads/master/documentation/help.md as a primary reference
 1. Open a new tab in Chrome and go to: https://github.com/epam/ketcher/issues/7395
 2. Read the bug report and note the Steps to Reproduce and the Expected behavior.
 3. Open another new tab in Chrome and go to: https://rc.test.lifescience.opensource.epam.com/KetcherDemoSA/index.html
